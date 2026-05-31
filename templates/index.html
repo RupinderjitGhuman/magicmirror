@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagicMirror Python</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+    <div id="mirror">
+        <div class="region top_bar"     id="region-top_bar"></div>
+        <div class="region top_left"    id="region-top_left"></div>
+        <div class="region top_center"  id="region-top_center"></div>
+        <div class="region top_right"   id="region-top_right"></div>
+        <div class="region upper_third" id="region-upper_third"></div>
+        <div class="region middle_center" id="region-middle_center"></div>
+        <div class="region lower_third" id="region-lower_third"></div>
+        <div class="region bottom_left" id="region-bottom_left"></div>
+        <div class="region bottom_center" id="region-bottom_center"></div>
+        <div class="region bottom_right" id="region-bottom_right"></div>
+        <div class="region bottom_bar"  id="region-bottom_bar"></div>
+
+        <!-- Alert overlay -->
+        <div id="alert-overlay" class="alert-overlay" style="display:none">
+            <div id="alert-box" class="alert-box">
+                <div id="alert-title" class="alert-title"></div>
+                <div id="alert-message" class="alert-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
