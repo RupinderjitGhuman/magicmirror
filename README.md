@@ -149,3 +149,69 @@ The browser opens automatically at `http://localhost:8080`.
 | python-dateutil | Date handling         |
 
 All external data sources are **free and require no API key**.
+
+---
+
+## Running on a Raspberry Pi
+
+This project is designed to run on a Raspberry Pi connected to a monitor or two-way mirror panel.
+
+### Recommended Hardware
+
+| Pi Model | RAM | Works? |
+|---|---|---|
+| Raspberry Pi 3B / 3B+ | 1 GB | Yes, but Chromium is slow to start (~30 sec) |
+| Raspberry Pi 4 (2 GB+) | 2–8 GB | Runs well |
+| Raspberry Pi 5 | 4–8 GB | Runs great |
+
+### 1. Install dependencies
+
+```bash
+sudo apt update
+sudo apt install python3-pip chromium-browser
+pip3 install -r requirements.txt
+```
+
+### 2. Launch in kiosk mode
+
+On the Pi you want Chromium to open fullscreen without any browser UI. Replace the `webbrowser.open(URL)` line in `main.py` with:
+
+```python
+import subprocess
+subprocess.Popen([
+    "chromium-browser", "--kiosk", "--noerrdialogs",
+    "--disable-infobars", "--disable-session-crashed-bubble",
+    f"http://localhost:{PORT}"
+])
+```
+
+### 3. Disable screen blanking
+
+By default the Pi turns off the display after a few minutes. Run these commands before starting the mirror:
+
+```bash
+xset s off
+xset -dpms
+xset s noblank
+```
+
+Or add them to `/etc/rc.local` so they apply on every boot.
+
+### 4. (Pi 3 only) Increase GPU memory
+
+Add this line to `/boot/config.txt` to give the GPU more RAM for rendering:
+
+```
+gpu_mem=128
+```
+
+Then reboot.
+
+### 5. Run
+
+```bash
+cd ~/mmirror
+python3 main.py
+```
+
+The Flask server starts, Chromium opens fullscreen, and the mirror is live.
